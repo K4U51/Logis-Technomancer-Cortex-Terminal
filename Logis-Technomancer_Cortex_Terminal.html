@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIS-TECHNOMANCER CORTEX // MARS PATTERN</title>
+    <!-- Tailwind CSS for responsive layout structure -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Share Tech Mono & VT323 for authentic retro-futuristic terminal typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --phosphor-bright: #55ff55;
+            --phosphor-main: #29ff29;
+            --phosphor-dim: #0e8a0e;
+            --phosphor-dark: #042404;
+            --crt-bg: #020802;
+            --brass-dark: #1d1912;
+            --brass-mid: #3a3121;
+            --brass-highlight: #615236;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #070706;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(20, 45, 20, 0.25) 0%, rgba(4, 4, 4, 0.98) 100%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 2px, transparent 2px, transparent 6px);
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--phosphor-main);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-x: hidden;
+        }
+
+        /* Grimdark Metallic Casing / Bezel */
+        .mechanicus-casing {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            background: linear-gradient(145deg, #2d261a 0%, #17130d 50%, #241e14 100%);
+            border: 4px solid #3f3524;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.95),
+                inset 0 2px 4px rgba(255, 225, 160, 0.15),
+                inset 0 -4px 10px rgba(0, 0, 0, 0.85),
+                0 0 40px rgba(25, 255, 25, 0.08);
+        }
+
+        /* Corner Rivets & Industrial Plates */
+        .rivet {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #756444, #261f14 70%, #0d0a07 100%);
+            box-shadow: 0 2px 3px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.2);
+            z-index: 20;
+        }
+        .rivet::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 15%;
+            width: 70%;
+            height: 2px;
+            background: #14100a;
+            transform: translateY(-50%) rotate(35deg);
+        }
+
+        /* Recessed CRT Bezel Frame */
+        .crt-recess {
+            position: relative;
+            background: #0a0907;
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: 
+                inset 0 8px 20px rgba(0, 0, 0, 0.98),
+                inset 0 -4px 12px rgba(0, 0, 0, 0.9),
+                0 1px 1px rgba(255, 220, 150, 0.12);
+            border: 2px solid #2b2317;
+        }
+
+        /* The Phosphor CRT Glass Screen */
+        .crt-screen {
+            position: relative;
+            background-color: var(--crt-bg);
+            background-image: radial-gradient(ellipse at center, #061806 0%, #020802 75%, #010401 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            min-height: 560px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            box-shadow: 
+                inset 0 0 65px rgba(0, 0, 0, 0.95),
+                inset 0 0 18px rgba(41, 255, 41, 0.14);
+            animation: crtFlicker 6s infinite;
+        }
+
+        /* Authentic CRT Scanlines & Phosphor Dot Grid */
+        .crt-scanlines {
+            position: absolute;
+            inset: 0;
+            background: 
+                linear-gradient(
+                    rgba(18, 16, 16, 0) 50%, 
+                    rgba(0, 0, 0, 0.42) 50%
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255, 0, 0, 0.03),
+                    rgba(0, 255, 0, 0.015),
+                    rgba(0, 0, 255, 0.03)
+                );
+            background-size: 100% 3px, 4px 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* Glass Reflection & Curvature Vignette */
+        .crt-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle at 50% 50%,
+                transparent 62%,
+                rgba(0, 5, 0, 0.55) 88%,
+                rgba(0, 0, 0, 0.9) 100%
+            );
+            box-shadow: inset 0 0 30px rgba(41, 255, 41, 0.08);
+            pointer-events: none;
+            z-index: 16;
+        }
+
+        /* Subtle Rolling Refresh Band */
+        .crt-refresh-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(41, 255, 41, 0.035),
+                transparent
+            );
+            pointer-events: none;
+            z-index: 14;
+            animation: scanRoll 8s linear infinite;
+        }
+
+        /* Phosphor Bloom Text & Border Utilities */
+        .phosphor-text {
+            color: var(--phosphor-main);
+            text-shadow: 
+                0 0 4px rgba(41, 255, 41, 0.7),
+                0 0 10px rgba(41, 255, 41, 0.35);
+        }
+        .phosphor-text-bright {
+            color: var(--phosphor-bright);
+            text-shadow: 
+                0 0 5px rgba(85, 255, 85, 0.85),
+                0 0 14px rgba(41, 255, 41, 0.5);
+        }
+        .phosphor-text-dim {
+            color: #19b819;
+            text-shadow: 0 0 3px rgba(25, 184, 25, 0.5);
+        }
+        .phosphor-glow-svg {
+            filter: drop-shadow(0 0 4px rgba(41, 255, 41, 0.75)) drop-shadow(0 0 9px rgba(41, 255, 41, 0.35));
+        }
+        .phosphor-divider {
+            height: 2px;
+            background: var(--phosphor-main);
+            box-shadow: 0 0 6px rgba(41, 255, 41, 0.8), 0 0 12px rgba(41, 255, 41, 0.4);
+            opacity: 0.85;
+        }
+
+        /* Right Response Workspace Frame */
+        .response-workspace {
+            position: relative;
+            background: rgba(3, 16, 3, 0.55);
+            border: 1px solid rgba(41, 255, 41, 0.22);
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .response-workspace:focus-within {
+            border-color: rgba(41, 255, 41, 0.55);
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75), 0 0 12px rgba(41, 255, 41, 0.15);
+        }
+
+        /* Corner Reticles for Response Box */
+        .reticle-tl, .reticle-tr, .reticle-bl, .reticle-br {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: var(--phosphor-main);
+            pointer-events: none;
+            box-shadow: 0 0 5px rgba(41, 255, 41, 0.6);
+        }
+        .reticle-tl { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+        .reticle-tr { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
+        .reticle-bl { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+        .reticle-br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+        /* Editable / Streamable Text Output Area */
+        .terminal-output {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--phosphor-main);
+            text-shadow: 0 0 4px rgba(41, 255, 41, 0.65);
+            user-select: text;
+            outline: none;
+            line-height: 1.55;
+            scrollbar-width: thin;
+            scrollbar-color: #199e19 #031203;
+        }
+        .terminal-output::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terminal-output::-webkit-scrollbar-track {
+            background: #031203;
+        }
+        .terminal-output::-webkit-scrollbar-thumb {
+            background: #199e19;
+            border-radius: 3px;
+        }
+
+        /* Blinking Phosphor Block Cursor */
+        .cursor-block {
+            display: inline-block;
+            width: 9px;
+            height: 1.1em;
+            background-color: var(--phosphor-main);
+            box-shadow: 0 0 8px var(--phosphor-main);
+            vertical-align: text-bottom;
+            animation: blinkCursor 1s steps(2, start) infinite;
+        }
+
+        /* Industrial Hardware Buttons below CRT */
+        .hw-btn {
+            background: linear-gradient(180deg, #2e281d 0%, #18140e 100%);
+            border: 1px solid #4d412d;
+            color: #c2b293;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.12);
+            transition: all 0.12s ease;
+            cursor: pointer;
+        }
+        .hw-btn:hover {
+            border-color: #38c738;
+            color: #55ff55;
+            text-shadow: 0 0 6px rgba(41, 255, 41, 0.6);
+        }
+        .hw-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.9);
+        }
+        .hw-btn.active-led {
+            border-color: #29ff29;
+            color: #55ff55;
+            box-shadow: 0 0 10px rgba(41, 255, 41, 0.25), inset 0 0 6px rgba(41, 255, 41, 0.2);
+        }
+
+        /* Subtle Screen Control Buttons */
+        .crt-chip-btn {
+            background: rgba(6, 28, 6, 0.85);
+            border: 1px solid rgba(41, 255, 41, 0.35);
+            color: var(--phosphor-main);
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .crt-chip-btn:hover {
+            background: rgba(41, 255, 41, 0.16);
+            border-color: var(--phosphor-bright);
+            box-shadow: 0 0 8px rgba(41, 255, 41, 0.35);
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        @keyframes scanRoll {
+            0% { transform: translateY(-80px); }
+            100% { transform: translateY(640px); }
+        }
+
+        @keyframes crtFlicker {
+            0%, 100% { opacity: 0.99; }
+            50% { opacity: 1; }
+            92% { opacity: 0.99; }
+            93% { opacity: 0.95; }
+            94% { opacity: 0.995; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Grimdark Mechanicus Cogitator Casing -->
+    <main class="mechanicus-casing">
+        <!-- Industrial Rivets -->
+        <div class="rivet" style="top: 10px; left: 10px;"></div>
+        <div class="rivet" style="top: 10px; right: 10px;"></div>
+        <div class="rivet" style="bottom: 10px; left: 10px;"></div>
+        <div class="rivet" style="bottom: 10px; right: 10px;"></div>
+        <div class="rivet hidden sm:block" style="top: 10px; left: 50%; transform: translateX(-50%);"></div>
+        <div class="rivet hidden sm:block" style="bottom: 10px; left: 50%; transform: translateX(-50%);"></div>
+
+        <!-- Top Chassis Engraved Markings -->
+        <div class="flex items-center justify-between px-4 pb-2 text-[10px] tracking-[0.25em] text-[#756448] uppercase">
+            <span>ADEPTUS MECHANICUS // FORGE WORLD MARS</span>
+            <span class="hidden md:inline">++ BLESSED BE THE MACHINE SPIRIT ++</span>
+            <span>NOOSPHERE LINK: 01001101</span>
+        </div>
+
+        <!-- Recessed CRT Monitor Housing -->
+        <div class="crt-recess">
+            <div class="crt-screen" id="crtScreen">
+                <!-- CRT Visual Overlay Layers -->
+                <div class="crt-scanlines" id="scanlineLayer"></div>
+                <div class="crt-refresh-bar"></div>
+                <div class="crt-vignette"></div>
+
+                <!-- ========================================================= -->
+                <!-- 1. TOP BANNER (Kept faithful to reference layout)         -->
+                <!-- ========================================================= -->
+                <header class="relative z-10">
+                    <div class="flex items-center justify-between gap-3 pb-2.5">
+                        <!-- Left: Split Opus Machina Cog-Skull Emblem + Title -->
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            <!-- High-Precision Vector Adeptus Mechanicus Split Opus Machina Logo -->
+                            <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 phosphor-glow-svg" viewBox="0 0 100 100" shape-rendering="geometricPrecision" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <!-- Exact vertical centerline clips -->
+                                    <clipPath id="opusLeftClip">
+                                        <rect x="0" y="0" width="50" height="100"/>
+                                    </clipPath>
+                                    <clipPath id="opusRightClip">
+                                        <rect x="50" y="0" width="50" height="100"/>
+                                    </clipPath>
+
+                                    <!-- Precision 12-Tooth Cog Ring (R_inner=32, R_outer=42, centered at 50,50) -->
+                                    <g id="precisionCog">
+                                        <circle cx="50" cy="50" r="32"/>
+                                        <!-- 6 symmetrical tooth pairs rotated every 30 degrees -->
+                                        <rect x="46.5" y="8" width="7" height="84" rx="0.5"/>
+                                        <rect x="46.5" y="8" width="7" height="84" rx="0.5" transform="rotate(30 50 50)"/>
+                                        <rect x="46.5" y="8" width="7" height="84" rx="0.5" transform="rotate(60 50 50)"/>
+                                        <rect x="46.5" y="8" width="7" height="84" rx="0.5" transform="rotate(90 50 50)"/>
+                                        <rect x="46.5" y="8" width="7" height="84" rx="0.5" transform="rotate(120 50 50)"/>
+                                        <rect x="46.5" y="8" width="7" height="84" rx="0.5" transform="rotate(150 50 50)"/>
+                                    </g>
+
+                                    <!-- Precision Symmetrical Skull Silhouette (centered at x=50) -->
+                                    <path id="precisionSkull" d="
+                                        M 50,25
+                                        C 61,25 68.5,32 68.5,43
+                                        C 68.5,48.5 66.8,52.5 64.6,55.2
+                                        C 66.2,57.5 66.4,61 64.4,63.5
+                                        C 62.6,65.7 59.8,66.2 58,66.4
+                                        V 74.5
+                                        H 42
+                                        V 66.4
+                                        C 40.2,66.2 37.4,65.7 35.6,63.5
+                                        C 33.6,61 33.8,57.5 35.4,55.2
+                                        C 33.2,52.5 31.5,48.5 31.5,43
+                                        C 31.5,32 39,25 50,25 Z
+                                    "/>
+                                </defs>
+
+                                <!-- LEFT HALF (x <= 50): Solid Phosphor Gear, Dark Recessed Skull, Phosphor Details -->
+                                <g clip-path="url(#opusLeftClip)">
+                                    <use href="#precisionCog" fill="#29ff29"/>
+                                    <use href="#precisionSkull" fill="#031003"/>
+                                    <!-- Left angular eye socket -->
+                                    <polygon points="36.5,49.5 46.8,52.2 45,56.8 37.5,55.8" fill="#29ff29"/>
+                                    <!-- Left half nasal cavity -->
+                                    <polygon points="50,56.8 46.8,63 50,63" fill="#29ff29"/>
+                                    <!-- Left jaw tooth notches -->
+                                    <rect x="44.2" y="70" width="1.6" height="4.5" fill="#29ff29"/>
+                                    <rect x="47.6" y="70" width="1.6" height="4.5" fill="#29ff29"/>
+                                </g>
+
+                                <!-- RIGHT HALF (x >= 50): Thick Outer Phosphor C-Arc (R=48/38), Dark Gear Channel, Solid Phosphor Skull -->
+                                <g clip-path="url(#opusRightClip)">
+                                    <!-- Outer solid phosphor C-arc from (50,2) to (50,98) -->
+                                    <path d="M 50,2 A 48,48 0 0,1 50,98 V 88 A 38,38 0 0,0 50,12 Z" fill="#29ff29"/>
+                                    <!-- Vertical center spine connecting arc to skull -->
+                                    <rect x="50" y="2" width="1.5" height="96" fill="#29ff29"/>
+                                    <!-- Dark gear tooth channel biting into right half-skull -->
+                                    <use href="#precisionCog" fill="#031003"/>
+                                    <!-- Solid glowing phosphor right half-skull -->
+                                    <use href="#precisionSkull" fill="#29ff29"/>
+                                    <!-- Right angular dark eye socket -->
+                                    <polygon points="63.5,49.5 53.2,52.2 55,56.8 62.5,55.8" fill="#031003"/>
+                                    <!-- Right half nasal cavity -->
+                                    <polygon points="50,56.8 53.2,63 50,63" fill="#031003"/>
+                                    <!-- Right jaw tooth notches -->
+                                    <rect x="54.2" y="70" width="1.6" height="4.5" fill="#031003"/>
+                                    <rect x="50.8" y="70" width="1.6" height="4.5" fill="#031003"/>
+                                </g>
+                            </svg>
+
+                            <div>
+                                <h1 class="phosphor-text-bright text-lg sm:text-2xl md:text-[26px] leading-tight tracking-wider font-normal">
+                                    LOGIS-TECHNOMANCER CORTEX //
+                                </h1>
+                                <div class="phosphor-text text-base sm:text-xl md:text-[22px] leading-tight tracking-[0.12em]">
+                                    MARS PATTERN
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Small Split Cog-Skull Icon above COG-SKULL -->
+                        <div class="flex flex-col items-end shrink-0">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 phosphor-glow-svg mb-0.5" viewBox="0 0 32 32" fill="none">
+                                <path d="M9 13C9 8.8 12.1 6 16 6C19.9 6 23 8.8 23 13C23 15.6 21.7 17.6 19.9 18.8V23H12.1V18.8C10.3 17.6 9 15.6 9 13Z" fill="#29ff29"/>
+                                <circle cx="13.2" cy="13" r="2" fill="#020902"/>
+                                <circle cx="18.8" cy="13" r="2" fill="#020902"/>
+                                <path d="M16 15.5L14.9 17.8H17.1L16 15.5Z" fill="#020902"/>
+                                <line x1="14" y1="20" x2="14" y2="23" stroke="#020902" stroke-width="1.2"/>
+                                <line x1="16" y1="20" x2="16" y2="23" stroke="#020902" stroke-width="1.2"/>
+                                <line x1="18" y1="20" x2="18" y2="23" stroke="#020902" stroke-width="1.2"/>
+                            </svg>
+                            <span class="phosphor-text text-xs sm:text-sm tracking-[0.14em]">COG-SKULL</span>
+                        </div>
+                    </div>
+                    <div class="phosphor-divider w-full"></div>
+                </header>
+
+                <!-- ========================================================= -->
+                <!-- 2. MAIN SPLIT-SCREEN WORKSPACE                            -->
+                <!--    Left: Eagle + Telemetry | Right: Open Text Response    -->
+                <!-- ========================================================= -->
+                <section class="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 py-4 items-stretch">
+                    
+                    <!-- LEFT COLUMN (~42% / 5 of 12 cols): Status, Aquila Eagle, Oscilloscope & Telemetry -->
+                    <div class="lg:col-span-5 flex flex-col justify-between gap-3 lg:pr-2">
+                        
+                        <!-- System Status Readouts -->
+                        <div class="space-y-0.5 text-sm sm:text-base tracking-wider">
+                            <div class="flex items-center gap-2">
+                                <span class="phosphor-text">SYSTEM STATUS:</span>
+                                <span id="sysStatusValue" class="phosphor-text-bright font-bold">NOMINAL</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="phosphor-text">MACHINE SPIRIT:</span>
+                                <span id="spiritStatusValue" class="phosphor-text-bright">ALERT</span>
+                            </div>
+                        </div>
+
+                        <!-- Angular Geometric Imperial Aquila (Matches Reference Silhouette) -->
+                        <div class="my-1 py-2.5 px-3 border border-[#29ff29]/25 bg-[#041404]/50 rounded flex flex-col items-center justify-center relative">
+                            <span class="absolute top-1 left-2 text-[10px] phosphor-text-dim tracking-widest">IMPERIUM // AQUILA</span>
+                            <span class="absolute top-1 right-2 text-[10px] phosphor-text-dim tracking-widest">SIGIL-01</span>
+                            
+                            <!-- High-Precision Vector Geometric Imperial Aquila -->
+                            <svg class="w-full max-w-[320px] h-auto phosphor-glow-svg my-1" viewBox="0 0 400 160" shape-rendering="geometricPrecision" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- LEFT WING: Upper Shoulder Bar (y=24) + 8 Razor-Sharp Parallel-Tapered Feather Bars -->
+                                <g fill="#29ff29">
+                                    <!-- Solid Upper Wing Shoulder Bar with curved inner collar -->
+                                    <path d="M 12,24 L 158,24 C 142,34 142,56 158,66 L 152,76 C 132,68 126,48 130,33 L 19,33 Z"/>
+                                    <!-- 8 Evenly-Spaced Geometric Primary Wing Feathers -->
+                                    <polygon points="22,36.5 128,36.5 129.5,44 31,46.5"/>
+                                    <polygon points="34,50 130.5,47.5 133,54.5 44,60"/>
+                                    <polygon points="47,63.5 134,58 137.5,64.5 58,73.5"/>
+                                    <polygon points="61,77 139,67.5 143,73.5 73,87"/>
+                                    <polygon points="76,90 144.5,76.5 149,82 89,99.5"/>
+                                    <polygon points="92,102.5 150.5,85 155,89.5 106,111"/>
+                                    <polygon points="109,113.5 156.5,92.5 160.5,96.5 123,120.5"/>
+                                    <polygon points="126,122.5 162,99.5 165.5,103 139,126"/>
+                                </g>
+
+                                <!-- RIGHT WING: Exact Mathematical Mirror across x=200 -->
+                                <g fill="#29ff29" transform="translate(400, 0) scale(-1, 1)">
+                                    <path d="M 12,24 L 158,24 C 142,34 142,56 158,66 L 152,76 C 132,68 126,48 130,33 L 19,33 Z"/>
+                                    <polygon points="22,36.5 128,36.5 129.5,44 31,46.5"/>
+                                    <polygon points="34,50 130.5,47.5 133,54.5 44,60"/>
+                                    <polygon points="47,63.5 134,58 137.5,64.5 58,73.5"/>
+                                    <polygon points="61,77 139,67.5 143,73.5 73,87"/>
+                                    <polygon points="76,90 144.5,76.5 149,82 89,99.5"/>
+                                    <polygon points="92,102.5 150.5,85 155,89.5 106,111"/>
+                                    <polygon points="109,113.5 156.5,92.5 160.5,96.5 123,120.5"/>
+                                    <polygon points="126,122.5 162,99.5 165.5,103 139,126"/>
+                                </g>
+
+                                <!-- LEFT EAGLE HEAD (Sighted with tiny dark eye dot) -->
+                                <path d="M 198,52 L 186,32 L 166,32 L 158,40 L 161,48 L 165,44 L 170,46 L 173,42 L 181,42 L 190,59 Z" fill="#29ff29"/>
+                                <circle cx="176" cy="36.5" r="1.6" fill="#031003"/>
+
+                                <!-- RIGHT EAGLE HEAD (Armored blind brow, no eye dot) -->
+                                <path d="M 202,52 L 214,32 L 234,32 L 242,40 L 239,48 L 235,44 L 230,46 L 227,42 L 219,42 L 210,59 Z" fill="#29ff29"/>
+
+                                <!-- CENTRAL CHEST, SHOULDER PLATES & 4-FEATHER TAIL FAN -->
+                                <g fill="#29ff29">
+                                    <!-- Interlocking Neck Chevron -->
+                                    <polygon points="200,40 210,56 206,59 200,50 194,59 190,56"/>
+                                    <!-- Angled Left & Right Shoulder / Wing-Root Plates -->
+                                    <polygon points="187,62 178,82 169,90 177,104 184,96"/>
+                                    <polygon points="213,62 222,82 231,90 223,104 216,96"/>
+                                    <!-- Crisp Central Geometric Kite/Diamond Breastplate (x=200 centerline) -->
+                                    <polygon points="200,53 214,96 200,115 186,96"/>
+                                    <!-- Symmetrical 4-Feather Geometric Tail Fan (y=115 to y=138) -->
+                                    <polygon points="187,108 192,115 189,134 183,128"/>
+                                    <polygon points="194,115 199,118 198,138 192,136"/>
+                                    <polygon points="206,115 201,118 202,138 208,136"/>
+                                    <polygon points="213,108 208,115 211,134 217,128"/>
+                                </g>
+
+                                <!-- LEFT & RIGHT CLAWED LEGS / TALONS (Centered at x=162 and x=238, 3 sharp talons each) -->
+                                <g fill="#29ff29">
+                                    <!-- Left Leg & 3 Angular Talons -->
+                                    <path d="M 183,105 L 169,126 L 158,125 L 154,132 L 161,130 L 164,132 L 156,145 L 164,146 L 162,142 L 170,134 L 175,141 L 178,134 L 173,128 L 186,112 Z"/>
+                                    <!-- Right Leg & 3 Angular Talons (Mirrored) -->
+                                    <path d="M 217,105 L 231,126 L 242,125 L 246,132 L 239,130 L 236,132 L 244,145 L 236,146 L 238,142 L 230,134 L 225,141 L 222,134 L 227,128 L 214,112 Z"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Live Oscilloscope Waveform & Telemetry Readouts -->
+                        <div class="space-y-2.5">
+                            <!-- Live Phosphor Oscilloscope Canvas -->
+                            <div class="relative border border-[#29ff29]/30 bg-[#020c02] rounded p-1.5">
+                                <div class="flex justify-between text-[10px] phosphor-text-dim px-1 mb-0.5">
+                                    <span>NOOSPHERIC WAVEFORM</span>
+                                    <span id="freqReadout">40.82 kHz</span>
+                                </div>
+                                <div class="w-full h-14 relative">
+                                    <canvas id="oscilloscopeCanvas" class="w-full h-full block"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Telemetry Metrics Block (Matching reference values) -->
+                            <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-xs sm:text-sm tracking-wider pt-0.5">
+                                <div class="phosphor-text">POWER: <span id="powerVal" class="phosphor-text-bright">74%</span></div>
+                                <div class="phosphor-text text-right"><span id="powerBar">[|||||||...]</span></div>
+                                
+                                <div class="phosphor-text">TEMP: <span id="tempVal" class="phosphor-text-bright">48°C</span></div>
+                                <div class="phosphor-text text-right"><span id="tempStatus">STABLE</span></div>
+                                
+                                <div class="col-span-2 phosphor-text pt-0.5">
+                                    CORE: <span class="phosphor-text-bright">CATA-LOGIS // 8891</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN (~58% / 7 of 12 cols): Open / Blank Phosphor Response Pane -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="response-workspace flex-1 rounded p-3.5 sm:p-4 flex flex-col justify-between min-h-[300px] sm:min-h-[350px]">
+                            <!-- Corner Reticles -->
+                            <div class="reticle-tl"></div>
+                            <div class="reticle-tr"></div>
+                            <div class="reticle-bl"></div>
+                            <div class="reticle-br"></div>
+
+                            <!-- Subtle Top Header Bar inside Right Pane -->
+                            <div class="flex items-center justify-between border-b border-[#29ff29]/20 pb-1.5 mb-2 text-[11px] phosphor-text-dim tracking-widest">
+                                <span>// COGITATOR_RESPONSE_BUFFER</span>
+                                <div class="flex items-center gap-2">
+                                    <button id="btnSampleStream" type="button" class="crt-chip-btn px-2 py-0.5 rounded text-[10px] tracking-wider" title="Test how streamed text renders in this pane">
+                                        [TEST STREAM]
+                                    </button>
+                                    <button id="btnClearBuffer" type="button" class="crt-chip-btn px-2 py-0.5 rounded text-[10px] tracking-wider" title="Clear buffer back to clean state">
+                                        [CLEAR]
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Main Open / Blank Response Area (Editable or Streamed) -->
+                            <div id="responseOutput" class="terminal-output flex-1 overflow-y-auto text-sm sm:text-base whitespace-pre-wrap pr-1" contenteditable="true" spellcheck="false" aria-label="Cogitator Text Response Output"><span id="cursorAnchor" class="cursor-block"></span></div>
+
+                            <!-- Optional Subtle Input Line at Bottom of Right Pane -->
+                            <form id="terminalInputForm" class="mt-3 pt-2 border-t border-[#29ff29]/20 flex items-center gap-2">
+                                <span class="phosphor-text-bright text-sm">&gt;</span>
+                                <input 
+                                    id="terminalCommandInput" 
+                                    type="text" 
+                                    autocomplete="off"
+                                    placeholder="ENTER LITANY OR TEXT RESPONSE..." 
+                                    class="w-full bg-transparent border-none outline-none phosphor-text text-xs sm:text-sm placeholder-[#147a14] tracking-wider"
+                                />
+                                <button type="submit" class="crt-chip-btn px-2.5 py-0.5 rounded text-[11px] tracking-widest shrink-0">
+                                    EXEC
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- 3. BOTTOM BANNER (Kept faithful to reference layout)      -->
+                <!-- ========================================================= -->
+                <footer class="relative z-10">
+                    <div class="phosphor-divider w-full mb-2.5"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs sm:text-sm md:text-base tracking-wider">
+                        <div class="space-y-0.5">
+                            <div class="phosphor-text">
+                                DATA-STREAM // NOX-TERRA // <span id="streamStatus" class="phosphor-text-bright">ACTIVE</span>
+                            </div>
+                            <div class="phosphor-text">
+                                COMM-LOG [ENCRYPTED]: <span class="phosphor-text-bright">AETHELGARD/OMNICRON/784</span>
+                            </div>
+                        </div>
+                        <div class="text-right hidden md:block">
+                            <div class="phosphor-text-dim text-xs tracking-widest">OMNISSIAH_OS v40.9</div>
+                            <div id="imperialClock" class="phosphor-text text-xs tracking-widest">0.842.026.M41</div>
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+
+        <!-- Physical Bezel Controls Bar (Outside CRT Screen) -->
+        <div class="mt-4 px-2 flex flex-wrap items-center justify-between gap-3">
+            <!-- Left Hardware Indicator LEDs & Knobs -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#29ff29] shadow-[0_0_8px_#29ff29]"></span>
+                    <span class="text-[10px] tracking-widest text-[#8c7a5b]">PWR</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <span id="spiritLed" class="w-2.5 h-2.5 rounded-full bg-[#29ff29] shadow-[0_0_8px_#29ff29] animate-pulse"></span>
+                    <span class="text-[10px] tracking-widest text-[#8c7a5b]">NOOSPHERE</span>
+                </div>
+            </div>
+
+            <!-- Interactive Bezel Hardware Switches -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="btnToggleScanlines" type="button" class="hw-btn active-led px-3 py-1.5 rounded text-[11px] tracking-widest uppercase">
+                    SCANLINES: ON
+                </button>
+                <button id="btnPulseRitual" type="button" class="hw-btn px-3 py-1.5 rounded text-[11px] tracking-widest uppercase">
+                    APPEASE SPIRIT
+                </button>
+                <button id="btnCopyBuffer" type="button" class="hw-btn px-3 py-1.5 rounded text-[11px] tracking-widest uppercase">
+                    COPY OUTPUT
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        /**
+         * LOGIS-TECHNOMANCER CORTEX // MARS PATTERN
+         * Interactive Green Phosphor CRT Logic & Oscilloscope Renderer
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Canvas Oscilloscope Setup
+            const canvas = document.getElementById('oscilloscopeCanvas');
+            const ctx = canvas.getContext('2d');
+            let phase = 0;
+            let waveAmplitude = 16;
+            let waveBoostTimer = 0;
+
+            // Resize canvas dynamically to match container pixel dimensions
+            function resizeCanvas() {
+                if (!canvas || !canvas.parentElement) return;
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = Math.max(100, Math.floor(rect.width * dpr));
+                canvas.height = Math.max(40, Math.floor(rect.height * dpr));
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Render Sharp Jagged Mechanicus ECG / Noospheric Waveform
+            function drawOscilloscope() {
+                const width = canvas.width / (window.devicePixelRatio || 1);
+                const height = canvas.height / (window.devicePixelRatio || 1);
+                const midY = height / 2;
+
+                ctx.clearRect(0, 0, width, height);
+
+                // Subtle phosphor grid lines
+                ctx.strokeStyle = 'rgba(41, 255, 41, 0.12)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(0, midY);
+                ctx.lineTo(width, midY);
+                for (let gx = 0; gx < width; gx += 24) {
+                    ctx.moveTo(gx, 0);
+                    ctx.lineTo(gx, height);
+                }
+                ctx.stroke();
+
+                // Main Phosphor Signal Trace
+                ctx.save();
+                ctx.strokeStyle = '#39ff39';
+                ctx.lineWidth = 2;
+                ctx.shadowColor = '#29ff29';
+                ctx.shadowBlur = 8;
+                ctx.lineJoin = 'miter';
+
+                ctx.beginPath();
+                const step = 4;
+                for (let x = 0; x <= width; x += step) {
+                    // Combine sharp angular harmonics reminiscent of the reference waveform
+                    const t = (x * 0.045) + phase;
+                    const primary = Math.sin(t) * 0.55;
+                    const sharpSpike = Math.sin(t * 2.7) * 0.35;
+                    const microJitter = Math.cos(t * 6.1) * 0.15;
+                    const currentAmp = waveBoostTimer > 0 ? waveAmplitude * 1.35 : waveAmplitude;
+                    
+                    const y = midY + (primary + sharpSpike + microJitter) * currentAmp;
+                    if (x === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.stroke();
+                ctx.restore();
+
+                phase += waveBoostTimer > 0 ? 0.18 : 0.08;
+                if (waveBoostTimer > 0) waveBoostTimer--;
+
+                requestAnimationFrame(drawOscilloscope);
+            }
+            drawOscilloscope();
+
+            // Subtle Live Telemetry Micro-Fluctuations
+            const powerValEl = document.getElementById('powerVal');
+            const tempValEl = document.getElementById('tempVal');
+            const freqReadoutEl = document.getElementById('freqReadout');
+            const sysStatusEl = document.getElementById('sysStatusValue');
+            const spiritStatusEl = document.getElementById('spiritStatusValue');
+
+            setInterval(() => {
+                // Keep core telemetry authentic to reference (74% / 48°C) with minor sensor jitter
+                const powerJitter = Math.random() > 0.7 ? (Math.random() > 0.5 ? 75 : 73) : 74;
+                const tempJitter = Math.random() > 0.75 ? 49 : 48;
+                const freqJitter = (40.80 + (Math.random() * 0.09)).toFixed(2);
+
+                powerValEl.textContent = `${powerJitter}%`;
+                tempValEl.textContent = `${tempJitter}°C`;
+                freqReadoutEl.textContent = `${freqJitter} kHz`;
+            }, 2600);
+
+            // Terminal Output & Streaming Logic
+            const responseOutput = document.getElementById('responseOutput');
+            const terminalForm = document.getElementById('terminalInputForm');
+            const commandInput = document.getElementById('terminalCommandInput');
+            const btnSampleStream = document.getElementById('btnSampleStream');
+            const btnClearBuffer = document.getElementById('btnClearBuffer');
+            let streamInterval = null;
+
+            function setBufferText(text, append = false) {
+                if (streamInterval) {
+                    clearInterval(streamInterval);
+                    streamInterval = null;
+                }
+                if (!append) {
+                    responseOutput.innerHTML = '';
+                } else {
+                    const existingCursor = responseOutput.querySelector('.cursor-block');
+                    if (existingCursor) existingCursor.remove();
+                }
+
+                const textNode = document.createTextNode(text);
+                responseOutput.appendChild(textNode);
+
+                const cursor = document.createElement('span');
+                cursor.className = 'cursor-block';
+                responseOutput.appendChild(cursor);
+                responseOutput.scrollTop = responseOutput.scrollHeight;
+            }
+
+            function streamText(fullText, append = false) {
+                if (streamInterval) {
+                    clearInterval(streamInterval);
+                    streamInterval = null;
+                }
+                if (!append) {
+                    responseOutput.innerHTML = '';
+                } else {
+                    const existingCursor = responseOutput.querySelector('.cursor-block');
+                    if (existingCursor) existingCursor.remove();
+                }
+
+                const textNode = document.createTextNode('');
+                const cursor = document.createElement('span');
+                cursor.className = 'cursor-block';
+                responseOutput.appendChild(textNode);
+                responseOutput.appendChild(cursor);
+
+                let idx = 0;
+                waveBoostTimer = 45;
+                streamInterval = setInterval(() => {
+                    if (idx < fullText.length) {
+                        textNode.nodeValue += fullText[idx];
+                        idx++;
+                        responseOutput.scrollTop = responseOutput.scrollHeight;
+                    } else {
+                        clearInterval(streamInterval);
+                        streamInterval = null;
+                    }
+                }, 16);
+            }
+
+            // Sample Lore Transmission to preview how streamed responses look
+            btnSampleStream.addEventListener('click', () => {
+                const sampleTransmission = 
+`++ INCOMING NOOSPHERIC TRANSMISSION ++
+SOURCE: MAGOS DOMINUS // FORGE TEMPLE 09
+SUBJECT: COGITATOR DIAGNOSTIC & LITANY
+
+01. PRIMARY REACTOR CONDUITS OPERATING AT 74% CAPACITY.
+02. SACRED UNGUENTS APPLIED TO LOGIC-ENGINES.
+03. AWAITING OPERATOR QUERY IN RESPONSE BUFFER...
+
+`;
+                streamText(sampleTransmission, false);
+            });
+
+            // Clear Buffer back to clean blank state
+            btnClearBuffer.addEventListener('click', () => {
+                setBufferText('', false);
+            });
+
+            // Handle Command / Text Entry in Right Pane
+            terminalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const raw = commandInput.value.trim();
+                if (!raw) return;
+
+                const currentText = responseOutput.textContent || '';
+                const prefix = currentText.length > 0 && !currentText.endsWith('\n') ? '\n' : '';
+                const formatted = `${prefix}> ${raw.toUpperCase()}\n[ACK // COGITATOR RECEIVED: ${raw.length} BYTES]\n\n`;
+                
+                streamText(formatted, true);
+                commandInput.value = '';
+            });
+
+            // Hardware Bezel Controls
+            const btnToggleScanlines = document.getElementById('btnToggleScanlines');
+            const scanlineLayer = document.getElementById('scanlineLayer');
+            let scanlinesEnabled = true;
+
+            btnToggleScanlines.addEventListener('click', () => {
+                scanlinesEnabled = !scanlinesEnabled;
+                scanlineLayer.style.display = scanlinesEnabled ? 'block' : 'none';
+                btnToggleScanlines.textContent = scanlinesEnabled ? 'SCANLINES: ON' : 'SCANLINES: OFF';
+                btnToggleScanlines.classList.toggle('active-led', scanlinesEnabled);
+            });
+
+            const btnPulseRitual = document.getElementById('btnPulseRitual');
+            btnPulseRitual.addEventListener('click', () => {
+                waveBoostTimer = 90;
+                spiritStatusEl.textContent = 'APPEASED';
+                sysStatusEl.textContent = 'BLESSED';
+                setTimeout(() => {
+                    spiritStatusEl.textContent = 'ALERT';
+                    sysStatusEl.textContent = 'NOMINAL';
+                }, 4000);
+            });
+
+            const btnCopyBuffer = document.getElementById('btnCopyBuffer');
+            btnCopyBuffer.addEventListener('click', () => {
+                const textToCopy = responseOutput.innerText || '';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = textToCopy;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                const originalLabel = btnCopyBuffer.textContent;
+                btnCopyBuffer.textContent = 'COPIED TO BUFFER';
+                btnCopyBuffer.classList.add('active-led');
+                setTimeout(() => {
+                    btnCopyBuffer.textContent = originalLabel;
+                    btnCopyBuffer.classList.remove('active-led');
+                }, 1600);
+            });
+        });
+    </script>
+</body>
+</html>
