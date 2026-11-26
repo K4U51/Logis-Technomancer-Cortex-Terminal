@@ -40,3 +40,5 @@ A self-contained, single-file **Adeptus Mechanicus green-phosphor CRT cogitator 
 ---
 
 *++ Thought begets heresy; heresy begets retribution. Keep the cooling vents clear and the sacred code intact. ++*
+
+https://k4u51.github.io/Logis-Technomancer-Cortex-Terminal/
