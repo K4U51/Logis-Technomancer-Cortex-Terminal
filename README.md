@@ -1,4 +1,3 @@
-# Logis-Technomancer-Cortex-Terminal
 # LOGIS-TECHNOMANCER CORTEX // MARS PATTERN (v1.0)
 > *++ Praise be to the Omnissiah, Lord of All Machines. May the Motive Force sustain this cogitator and keep its Machine Spirit tranquil. ++*
 
