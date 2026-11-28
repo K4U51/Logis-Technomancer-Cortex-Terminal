@@ -167,7 +167,15 @@
   }
 
   .phosphor-glow {
-    filter: drop-shadow(0 0 4px rgba(41, 255, 41, 0.65));
+    filter: drop-shadow(0 0 5px rgba(41, 255, 41, 0.72));
+  }
+
+  .svg-sprite {
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(41, 255, 41, 0.75));
+    /* Uncomment below if your SVG files are black/monochrome and need #29ff29 tinting: */
+    /* filter: brightness(0) saturate(100%) invert(78%) sepia(83%) saturate(1874%) hue-rotate(69deg) brightness(103%) contrast(106%) drop-shadow(0 0 6px rgba(41, 255, 41, 0.75)); */
   }
 
   /* TOP BANNER */
@@ -188,9 +196,9 @@
     gap: 16px;
   }
 
-  .opus-machina-svg {
-    width: 54px;
-    height: 54px;
+  .mechskull-img {
+    width: 56px;
+    height: 56px;
     flex-shrink: 0;
   }
 
@@ -212,21 +220,14 @@
 
   .banner-right {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
     flex-shrink: 0;
   }
 
-  .mini-skull-svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .cog-skull-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+  .globe-img {
+    width: 48px;
+    height: 48px;
   }
 
   /* CENTER WORKSPACE SPLIT */
@@ -278,7 +279,7 @@
     padding: 10px 0;
   }
 
-  .aquila-svg {
+  .aquila-img {
     width: 100%;
     max-width: 290px;
     height: auto;
@@ -725,7 +726,7 @@
       padding-right: 0;
       padding-bottom: 14px;
     }
-    .aquila-svg {
+    .aquila-img {
       max-width: 230px;
     }
   }
@@ -755,47 +756,11 @@
         <!-- TOP BANNER -->
         <header class="top-banner">
           <div class="banner-left">
-            <!-- Precision Split-Axis Opus Machina Cog-Skull -->
-            <svg class="opus-machina-svg phosphor-glow" viewBox="0 0 100 100" shape-rendering="geometricPrecision" aria-label="Opus Machina Cog-Skull">
-              <defs>
-                <mask id="leftSkullCutout">
-                  <rect x="0" y="0" width="50" height="100" fill="white"/>
-                  <path d="M50,23 C35,23 27,32 27,44 C27,51 30,56 34,60 L34,74 L50,74 Z" fill="black"/>
-                </mask>
-                <mask id="rightGearCutout">
-                  <rect x="50" y="0" width="50" height="100" fill="white"/>
-                  <circle cx="50" cy="50" r="33" fill="black"/>
-                  <rect x="50" y="9" width="9" height="10" fill="black"/>
-                  <rect x="73" y="21" width="10" height="9" transform="rotate(35 78 25)" fill="black"/>
-                  <rect x="78" y="45" width="11" height="10" fill="black"/>
-                  <rect x="72" y="68" width="10" height="9" transform="rotate(-35 77 72)" fill="black"/>
-                  <rect x="50" y="81" width="9" height="10" fill="black"/>
-                </mask>
-              </defs>
-
-              <!-- LEFT HALF -->
-              <g mask="url(#leftSkullCutout)" fill="#29ff29">
-                <circle cx="50" cy="50" r="39"/>
-                <rect x="41" y="3" width="9" height="10"/>
-                <rect x="17" y="13" width="10" height="11" transform="rotate(-36 22 18)"/>
-                <rect x="4" y="33" width="11" height="10" transform="rotate(-14 9 38)"/>
-                <rect x="4" y="57" width="11" height="10" transform="rotate(14 9 62)"/>
-                <rect x="17" y="76" width="10" height="11" transform="rotate(36 22 81)"/>
-                <rect x="41" y="87" width="9" height="10"/>
-              </g>
-              <polygon points="33,47 45,50 43,55 34,53" fill="#29ff29"/>
-              <polygon points="50,56 46,63 50,63" fill="#29ff29"/>
-              <line x1="39" y1="68" x2="39" y2="74" stroke="#29ff29" stroke-width="1.6"/>
-              <line x1="44" y1="68" x2="44" y2="74" stroke="#29ff29" stroke-width="1.6"/>
-
-              <!-- RIGHT HALF -->
-              <path d="M50,2 A48,48 0 0,1 50,98 L50,83 A33,33 0 0,0 50,17 Z" fill="#29ff29" mask="url(#rightGearCutout)"/>
-              <path d="M50,23 C65,23 73,32 73,44 C73,51 70,56 66,60 L66,74 L50,74 Z" fill="#29ff29"/>
-              <polygon points="67,47 55,50 57,55 66,53" fill="#030e03"/>
-              <polygon points="50,56 54,63 50,63" fill="#030e03"/>
-              <line x1="56" y1="68" x2="56" y2="74" stroke="#030e03" stroke-width="1.6"/>
-              <line x1="61" y1="68" x2="61" y2="74" stroke="#030e03" stroke-width="1.6"/>
-            </svg>
+            <img
+              src="./MechSkull.svg"
+              alt="Mechanicus Skull"
+              class="svg-sprite mechskull-img"
+            />
 
             <div class="title-block">
               <h1>LOGIS-TECHNOMANCER CORTEX //</h1>
@@ -804,10 +769,11 @@
           </div>
 
           <div class="banner-right">
-            <svg class="mini-skull-svg phosphor-glow" viewBox="0 0 32 32" fill="#29ff29" aria-hidden="true">
-              <path d="M16 3C10.5 3 7 6.8 7 12c0 3.2 1.4 5.5 3.2 7v5.5h3.2V21h1.6v3.5h2V21h1.6v3.5h3.2V19c1.8-1.5 3.2-3.8 3.2-7 0-5.2-3.5-9-9-9zm-4.2 11.5c-1.4 0-2.5-1-2.5-2.3s1.1-2.3 2.5-2.3 2.5 1 2.5 2.3-1.1 2.3-2.5 2.3zm4.2 3.2l-1.4-2.4h2.8L16 17.7zm4.2-3.2c-1.4 0-2.5-1-2.5-2.3s1.1-2.3 2.5-2.3 2.5 1 2.5 2.3-1.1 2.3-2.5 2.3z"/>
-            </svg>
-            <span class="cog-skull-label">COG-SKULL</span>
+            <img
+              src="./Globe.svg"
+              alt="Noosphere Globe"
+              class="svg-sprite globe-img"
+            />
           </div>
         </header>
 
@@ -821,51 +787,13 @@
               <div>MACHINE SPIRIT: <span class="highlight" id="spiritStatusText">ALERT</span></div>
             </div>
 
-            <!-- Precision Geometric Imperial Aquila -->
+            <!-- Custom Imperial Aquila -->
             <div class="aquila-container">
-              <svg class="aquila-svg phosphor-glow" viewBox="0 0 400 160" shape-rendering="geometricPrecision" fill="#29ff29" aria-label="Imperial Aquila">
-                <!-- Left Wing -->
-                <polygon points="10,24 148,24 142,36 22,36"/>
-                <polygon points="26,40 144,40 140,51 39,51"/>
-                <polygon points="43,55 144,55 142,65 56,65"/>
-                <polygon points="60,69 147,69 147,78 73,78"/>
-                <polygon points="78,82 151,82 153,90 91,90"/>
-                <polygon points="96,94 156,94 160,102 108,102"/>
-                <polygon points="113,106 162,106 166,113 124,113"/>
-                <polygon points="129,117 167,117 170,124 138,124"/>
-
-                <!-- Right Wing -->
-                <polygon points="390,24 252,24 258,36 378,36"/>
-                <polygon points="374,40 256,40 260,51 361,51"/>
-                <polygon points="357,55 256,55 258,65 344,65"/>
-                <polygon points="340,69 253,69 253,78 327,78"/>
-                <polygon points="322,82 249,82 247,90 309,90"/>
-                <polygon points="304,94 244,94 240,102 292,102"/>
-                <polygon points="287,106 238,106 234,113 276,113"/>
-                <polygon points="271,117 233,117 230,124 262,124"/>
-
-                <!-- Left Eagle Head & Neck -->
-                <polygon points="164,34 186,34 198,54 184,64 172,46 158,46 158,52 152,44"/>
-                <circle cx="172" cy="39" r="2.2" fill="#030e03"/>
-
-                <!-- Right Eagle Head & Neck -->
-                <polygon points="236,34 214,34 202,54 216,64 228,46 242,46 242,52 248,44"/>
-
-                <!-- Central Kite Breastplate & Shoulder Plates -->
-                <polygon points="200,52 217,84 200,114 183,84"/>
-                <polygon points="179,66 186,82 176,94 168,80"/>
-                <polygon points="221,66 214,82 224,94 232,80"/>
-
-                <!-- Symmetrical 4-Blade Tail Fan -->
-                <polygon points="187,112 193,116 190,136 182,131"/>
-                <polygon points="195,117 199,119 199,142 192,138"/>
-                <polygon points="205,117 201,119 201,142 208,138"/>
-                <polygon points="213,112 207,116 210,136 218,131"/>
-
-                <!-- Left & Right Geometric Talons -->
-                <polygon points="181,106 186,110 173,134 179,138 175,142 167,138 163,145 159,142 164,132 158,128 162,124 168,128"/>
-                <polygon points="219,106 214,110 227,134 221,138 225,142 233,138 237,145 241,142 236,132 242,128 238,124 232,128"/>
-              </svg>
+              <img
+                src="./Aquila.svg"
+                alt="Imperial Aquila"
+                class="svg-sprite aquila-img"
+              />
             </div>
 
             <!-- Live Motive Force Oscilloscope -->
