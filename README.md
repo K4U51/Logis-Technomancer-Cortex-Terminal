@@ -1,7 +1,8 @@
 # LOGIS-TECHNOMANCER CORTEX // MARS PATTERN (v1.2)
 > *++ Praise be to the Omnissiah, Lord of All Machines. May the Motive Force sustain this cogitator and keep its Machine Spirit tranquil. ++*
 
-**Live Noosphere Terminal:** [https://k4u51.github.io/Logis-Technomancer-Cortex-Terminal/](https://k4u51.github.io/Logis-Technomancer-Cortex-Terminal/)
+**Live Noosphere Terminal:**
+[https://k4u51.github.io/Logis-Technomancer-Cortex-Terminal/](https://k4u51.github.io/Logis-Technomancer-Cortex-Terminal/)
 
 ## Overview
 A self-contained, single-file **Adeptus Mechanicus green-phosphor CRT cogitator interface** (`index.html`) hosted on GitHub Pages. Built with pure HTML, CSS, and vanilla JavaScript, it renders a Mars-pattern diagnostic terminal complete with an in-screen `CMD >` phosphor prompt, a recessed brass-and-iron mechanical switch bank on the lower bezel, curved CRT scanlines, phosphor bloom, a live Motive Force oscilloscope, and real-time Server-Sent Events (SSE) token streaming from free-tier LLM endpoints.
