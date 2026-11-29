@@ -61,4 +61,4 @@ Mounted into the lower chassis beneath the CRT bezel is a recessed iron-and-bras
 
 ---
 
-*++ Thought begets heresy; heresy begets retribution. Keep the cooling vents clear and the sacred code intact. ++*
+>*++ Thought begets heresy; heresy begets retribution. Keep the cooling vents clear and the sacred code intact. ++*
