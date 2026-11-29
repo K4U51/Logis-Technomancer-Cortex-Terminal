@@ -77,4 +77,5 @@ All configuration values—provider, model, API key, and system prompt—are sav
 
 ---
 
-> *++ Thought begets heresy; heresy begets retribution. Keep the cooling vents clear and the sacred code intact. ++*
+> *++ Thought begets heresy; heresy begets retribution.
+> Keep the cooling vents clear and the sacred code intact. ++*
